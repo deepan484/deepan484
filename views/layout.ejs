@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Department Notice Board</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/notices">Notices</a>
+      <% if (currentUser && currentUser.role === 'admin') { %>
+        <a href="/users">Users</a>
+      <% } %>
+      <span style="margin-left:auto"></span>
+      <% if (currentUser) { %>
+        <span>Signed in as <strong><%= currentUser.name %></strong> (<%= currentUser.role %>)</span>
+        <form action="/logout?_method=POST" method="POST" style="display:inline">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <button>Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Login</a>
+      <% } %>
+    </nav>
+  </header>
+
+  <main>
+    <% if (flash.error && flash.error.length) { %>
+      <div class="flash error"><%= flash.error.join('<br/>') %></div>
+    <% } %>
+    <% if (flash.success && flash.success.length) { %>
+      <div class="flash success"><%= flash.success.join('<br/>') %></div>
+    <% } %>
+
+    <%- body %>
+  </main>
+</body>
+</html>

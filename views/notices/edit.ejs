@@ -1,0 +1,24 @@
+<h1>Edit Notice</h1>
+<form action="/notices/<%= notice.id %>?_method=PUT" method="POST">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  <div>
+    <label>Title</label>
+    <input name="title" value="<%= notice.title %>" required />
+  </div>
+  <div>
+    <label>Audience</label>
+    <select name="audience" value="<%= notice.audience %>">
+      <option value="all" <%= notice.audience==='all'?'selected':'' %>>All</option>
+      <option value="staff" <%= notice.audience==='staff'?'selected':'' %>>Staff</option>
+      <option value="students" <%= notice.audience==='students'?'selected':'' %>>Students</option>
+    </select>
+  </div>
+  <div>
+    <label>Content</label>
+    <textarea name="content" rows="6" required><%= notice.content %></textarea>
+  </div>
+  <div>
+    <label><input type="checkbox" name="publish" value="1" <%= notice.published_at ? 'checked' : '' %> /> Published</label>
+  </div>
+  <button>Save</button>
+</form>

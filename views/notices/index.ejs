@@ -1,0 +1,14 @@
+<h1>Notices</h1>
+<div class="actions">
+  <% if (currentUser && (currentUser.role === 'admin' || currentUser.role === 'staff')) { %>
+    <a href="/notices/new">New Notice</a>
+  <% } %>
+</div>
+<ul>
+  <% notices.forEach(n => { %>
+    <li>
+      <a href="/notices/<%= n.id %>"><%= n.title %></a>
+      <small>Audience: <%= n.audience %></small>
+    </li>
+  <% }) %>
+</ul>

@@ -1,0 +1,17 @@
+<h1><%= notice.title %></h1>
+<div class="meta">
+  Audience: <strong><%= notice.audience %></strong>
+  · By: <%= notice.author_name || 'Unknown' %>
+  · <%= (notice.published_at || notice.created_at) %>
+</div>
+<p><%= notice.content %></p>
+
+<% if (currentUser && (currentUser.role === 'admin' || (currentUser.role==='staff' && currentUser.id === notice.author_id))) { %>
+  <div class="actions">
+    <a href="/notices/<%= notice.id %>/edit">Edit</a>
+    <form action="/notices/<%= notice.id %>?_method=DELETE" method="POST" style="display:inline-block">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <button>Delete</button>
+    </form>
+  </div>
+<% } %>

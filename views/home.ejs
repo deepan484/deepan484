@@ -1,0 +1,19 @@
+<h1>Recent Notices</h1>
+
+<div class="actions">
+  <% if (currentUser && (currentUser.role === 'admin' || currentUser.role === 'staff')) { %>
+    <a href="/notices/new">Create Notice</a>
+  <% } %>
+</div>
+
+<ul class="notice-list">
+  <% if (!notices.length) { %>
+    <li>No notices yet.</li>
+  <% } %>
+  <% notices.forEach(n => { %>
+    <li>
+      <h3><a href="/notices/<%= n.id %>"><%= n.title %></a></h3>
+      <div class="meta">Audience: <%= n.audience %> · By: <%= n.author_name || 'Unknown' %> · <%= (n.published_at || n.created_at) %></div>
+    </li>
+  <% }) %>
+</ul>

@@ -1,0 +1,28 @@
+<h1>Users</h1>
+<div class="actions">
+  <a href="/users/new">New User</a>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% users.forEach(u => { %>
+      <tr>
+        <td><%= u.id %></td>
+        <td><%= u.name %></td>
+        <td><%= u.email %></td>
+        <td><%= u.role %></td>
+        <td>
+          <a href="/users/<%= u.id %>/edit">Edit</a>
+          <form action="/users/<%= u.id %>?_method=DELETE" method="POST" style="display:inline">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <button>Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

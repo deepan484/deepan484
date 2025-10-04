@@ -1,27 +1,68 @@
-# 👋 Hi, I’m **Deepan (@deepan484)**
+# Department Notice Board System
 
-### 👀 I’m interested in:
-- Artificial Intelligence and Machine Learning  
-- Web and Software Development  
-- Cloud Computing (Azure, AWS)  
-- Exploring cutting-edge technology  
+A simple Express + SQLite app implementing role-based access (admin, staff, student) and full CRUD for notices and user management.
 
-### 🌱 I’m currently learning:
-- Advanced Natural Language Processing  
-- Deployment of AI/ML models in cloud environments  
-- Database Management Systems (PostgreSQL, NoSQL)  
+## Features
+- Admin, Staff, Student roles
+- Login/Logout with sessions
+- Notices CRUD (create/publish/edit/delete)
+- Audience filtering by role
+- Admin Users management (create/edit/delete)
 
-### 💞️ I’m looking to collaborate on:
-- Open-source projects related to AI/ML or Web Development  
-- Building innovative solutions using cloud platforms  
+## Tech
+- Node.js, Express, EJS
+- better-sqlite3 (embedded SQLite)
+- express-session, bcryptjs, helmet, csurf, connect-flash
 
-### 📫 How to reach me:
-- **Email:** solaimuthudeepan@gmail.com
-- **LinkedIn:** [Deepan S](https://www.linkedin.com/in/deepan484/)
-- **LeetCode:** [deepan484](https://leetcode.com/u/deepan484/)
+## Getting started
 
-### 😄 Pronouns:
-- He/Him  
+1. Install dependencies
+```bash
+npm install
+```
 
-### ⚡ Fun fact:
-I love solving challenging coding problems and learning about new tech trends during coffee breaks! ☕  
+2. Run migrations and seed admin
+```bash
+npm run migrate
+npm run seed
+```
+
+3. Start the dev server
+```bash
+npm run dev
+```
+
+4. Login as admin
+- Email: `admin@noticeboard.local`
+- Password: `admin123`
+
+## Environment
+Create a `.env` file to override defaults:
+```
+SESSION_SECRET=your_secret_here
+PORT=3000
+```
+
+## Project Structure
+```
+src/
+  server.js
+  db/
+    index.js
+    migrate.js
+    seed.js
+  routes/
+    auth.js
+    notices.js
+    users.js
+  middleware/
+    auth.js
+views/
+  layout.ejs
+  home.ejs
+  auth/
+  notices/
+  users/
+public/
+  styles.css
+```

@@ -1,0 +1,42 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "- Artificial Intelligence and Machine Learning   - Web and Software Development   - Cloud Computing (Azure, AWS)   - Exploring cutting-edge technology",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "migrate": "node -e \"process.env.CLI_MIGRATE='1'; import('./src/db/migrate.js');\"",
+    "seed": "node -e \"process.env.CLI_SEED='1'; import('./src/db/seed.js');\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepan484/deepan484.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/deepan484/deepan484/issues"
+  },
+  "homepage": "https://github.com/deepan484/deepan484#readme",
+  "type": "module",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^12.4.1",
+    "connect-flash": "^0.1.1",
+    "csurf": "^1.11.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "method-override": "^3.0.0",
+    "morgan": "^1.10.1"
+  },
+  "devDependencies": {
+    "dotenv": "^17.2.3",
+    "nodemon": "^3.1.10"
+  }
+}

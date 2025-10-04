@@ -1,0 +1,24 @@
+<h1>New Notice</h1>
+<form action="/notices" method="POST">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  <div>
+    <label>Title</label>
+    <input name="title" required />
+  </div>
+  <div>
+    <label>Audience</label>
+    <select name="audience">
+      <option value="all">All</option>
+      <option value="staff">Staff</option>
+      <option value="students">Students</option>
+    </select>
+  </div>
+  <div>
+    <label>Content</label>
+    <textarea name="content" rows="6" required></textarea>
+  </div>
+  <div>
+    <label><input type="checkbox" name="publish" value="1" /> Publish now</label>
+  </div>
+  <button>Create</button>
+</form>
